@@ -14,6 +14,7 @@ class ItemData {
 }
 
 final List<ItemData> items = [
+  ItemData(type: ItemsType.all, title: "All", iconColor: LcColors.white, backgroundColor: LcColors.iconBlue, count: 1),
   ItemData(type: ItemsType.passkey, title: "Passkeys",iconColor: LcColors.white, backgroundColor: LcColors.success, count: 1),
   ItemData(type: ItemsType.wifi, title: "WiFi", iconColor: LcColors.white, backgroundColor: LcColors.primary, count: 1),
 ];

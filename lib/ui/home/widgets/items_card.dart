@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:localcredential/theme/lc_theme.dart';
+import 'package:localcredential/ui/passkey/widgets/passkey_person_icon.dart';
 
-enum ItemsType { wifi, passkey }
+enum ItemsType { all, wifi, passkey }
 
 class ItemsCard extends StatelessWidget {
   const ItemsCard({
@@ -15,21 +16,30 @@ class ItemsCard extends StatelessWidget {
   final String title;
   final int itemNumber;
 
-  IconData get icon {
+  /// Solid category color like Apple's Passwords app.
+  Color get iconBackground {
     switch (type) {
+      case ItemsType.all:
+        return LcColors.iconBlue;
       case ItemsType.wifi:
-        return Icons.wifi;
+        return LcColors.iconCyan;
       case ItemsType.passkey:
-        return Icons.key;
+        return LcColors.iconGreen;
     }
   }
 
-  Color get backgroundColor {
+  Color get iconColor {
+    return LcColors.white;
+  }
+
+  Widget _buildIcon() {
     switch (type) {
+      case ItemsType.all:
+        return Icon(Icons.key_rounded, color: iconColor, size: 22);
       case ItemsType.wifi:
-        return LcColors.success;
+        return Icon(Icons.wifi_rounded, color: iconColor, size: 22);
       case ItemsType.passkey:
-        return LcColors.primary;
+        return PasskeyPersonIcon(color: iconColor, size: 22);
     }
   }
 
@@ -39,35 +49,38 @@ class ItemsCard extends StatelessWidget {
       padding: EdgeInsets.all(LcSpacings.m),
       decoration: BoxDecoration(
         color: LcColors.surface,
-        borderRadius: BorderRadius.circular(LcSpacings.radius),
+        borderRadius: BorderRadius.circular(20),
+
+        // 👇 subtle Apple border
+        border: Border.all(
+          color: LcColors.border.withValues(alpha: 0.25),
+          width: 1,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              CircleAvatar(
-                radius: LcSpacings.l,
-                backgroundColor: backgroundColor,
-                child: Icon(icon, color: LcColors.white, size: 28),
-              ),
-              Spacer(),
-              Text(
-                "$itemNumber items",
-                style: LcTextStyles.label.copyWith(
-                  color: LcColors.textSecondary,
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: iconBackground,
+                  shape: BoxShape.circle,
                 ),
+                child: Center(child: _buildIcon()),
               ),
+
+              const Spacer(),
+
+              Text("$itemNumber", style: LcTextStyles.tileCount),
             ],
           ),
-          SizedBox(height: LcSpacings.m),
-          Text(
-            title,
-            style: LcTextStyles.body.copyWith(
-              color: LcColors.textPrimary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+
+          SizedBox(height: 14),
+
+          Text(title, style: LcTextStyles.tileTitle),
         ],
       ),
     );

@@ -38,6 +38,7 @@ dependencies:
   riverpod: ^3.2.1
   nested: ^1.0.0
   font_awesome_flutter: ^11.0.0
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:

@@ -6,13 +6,7 @@ import './ui/home/screen/home_screen.dart';
 
 void mainCommon(List<SingleChildWidget> providers) {
   runApp(
-    // MultiProvider(
-    //   providers: providers,
-      MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: MyApp()
-        ),
-    // ),
+    MultiProvider(providers: providers, child: const MyApp()),
   );
 }
 
@@ -29,12 +23,7 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: appTheme,
-      home: Scaffold(
-        body: Padding(
-          padding: EdgeInsets.all(LcSpacings.m),
-          child: HomeScreen(),
-        )
-      ),
+      home: const HomeScreen(),
     );
   }
 }
